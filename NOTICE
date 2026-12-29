@@ -1,0 +1,13 @@
+GraftyVul
+Copyright 2026 The GraftyVul authors
+
+This product is licensed under the Apache License, Version 2.0.
+
+This product includes express-ts-sqlite
+(https://github.com/lattexi/express-ts-sqlite), licensed under the
+Apache License, Version 2.0. Its copy is in
+benchmarks/repos/express-ts-sqlite/repo. The GraftyVul authors changed
+comment lines in src/app.ts and apidoc-template/src/send_sample_request.js.
+
+THIRD_PARTY.md lists the other target programs under benchmarks/repos
+and their licences.
