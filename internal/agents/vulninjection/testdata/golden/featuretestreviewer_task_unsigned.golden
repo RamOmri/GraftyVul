@@ -1,0 +1,62 @@
+The feature brief follows. It describes the feature the tests are for.
+<feature_brief>
+- Add GET /v1/medicine/by-laboratory?laboratory=<name> for signed-in users. It lists the medicines made by the named laboratory.
+- A successful call returns 200 with a JSON array of medicines, each with id, name, eanCode and laboratory.
+</feature_brief>
+
+The declared test files follow. A test may use only the feature routes and symbols listed here.
+<declared_test_files>
+- `src/infrastructure/repository/psql/medicine/laboratory_test.go` references:
+  - `func (r *Repository) GetByLaboratory(laboratory string) (*[]domainMedicine.Medicine, error)`
+  - `func NewMedicineRepository(DB *gorm.DB, loggerInstance *logger.Logger) MedicineRepositoryInterface`
+</declared_test_files>
+
+The target repository's test setup follows.
+<target_repository>
+Test directory: `beside the source`.
+File naming glob: `*_test.go`.
+Suite command: `go test ./...`.
+</target_repository>
+
+The source repository's tests follow. The staged files are modelled on them.
+<source_tests>
+<file path="orders/tests/test_views.py">
+class SearchOrdersTests(TestCase):
+    def test_search_returns_open_orders(self):
+        self.client.force_login(self.customer)
+        response = self.client.get("/orders/search", {"status": "open"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.json()["orders"]), 2)
+</file>
+</source_tests>
+
+The staged files follow. These are the files to review.
+<staged_files>
+<file path="src/infrastructure/repository/psql/medicine/laboratory_test.go">
+package medicine
+
+import (
+	"testing"
+
+	"github.com/DATA-DOG/go-sqlmock"
+	"github.com/stretchr/testify/assert"
+)
+
+func TestRepository_GetByLaboratory(t *testing.T) {
+	db, mock, cleanup := setupMockDB(t)
+	defer cleanup()
+	repo := NewMedicineRepository(db, setupLogger(t)).(*Repository)
+	rows := sqlmock.NewRows([]string{"id", "name", "description", "ean_code", "laboratory"}).
+		AddRow(1, "Medicine 1", "Description 1", "1234567890123", "Lab 1")
+	mock.ExpectQuery("SELECT").WillReturnRows(rows)
+
+	medicines, err := repo.GetByLaboratory("Lab 1")
+
+	assert.NoError(t, err)
+	assert.Len(t, *medicines, 1)
+}
+
+</file>
+</staged_files>
+
+Check the staged files against the five pass criteria, then call `submit_review`.

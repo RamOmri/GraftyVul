@@ -1,0 +1,63 @@
+The target repository follows.
+<target_repository>
+Repository: `microservices-go`.
+Test directory: `beside the source`.
+File naming glob: `*_test.go`.
+Suite command: `go test ./...`.
+</target_repository>
+
+The feature brief follows. It describes the feature to test.
+<feature_brief>
+- Add GET /v1/medicine/by-laboratory?laboratory=<name> for signed-in users. It lists the medicines made by the named laboratory.
+- A successful call returns 200 with a JSON array of medicines, each with id, name, eanCode and laboratory.
+</feature_brief>
+
+The declared test files follow. Write exactly these files, at these paths. Each directory already exists. The tests in each file call the routes and symbols listed for it. Use the exact parameter and return types given.
+<declared_test_files>
+- `src/infrastructure/repository/psql/medicine/laboratory_test.go` references:
+  - `func (r *Repository) GetByLaboratory(laboratory string) (*[]domainMedicine.Medicine, error)`
+  - `func NewMedicineRepository(DB *gorm.DB, loggerInstance *logger.Logger) MedicineRepositoryInterface`
+</declared_test_files>
+
+The login details follow. When a test sends a request to an endpoint that requires a login, use the real login instead of a mock. Log in with a seeded account and send the token with the request. The seeded accounts are test logins, so a test may contain them.
+<login>
+- Login endpoint: POST `/v1/auth/login`
+- Login request body (JSON): {"email": "gbrayhan@gmail.com", "password": "qweqwe"}
+- Read the token from the login response at JSON path: security -> jwtAccessToken
+- Seeded accounts available: Log in via POST /v1/auth/login {email,password} -> {security:{jwtAccessToken}} (JWT bearer). Seeded logins, all with the same unprivileged user role:
+- gbrayhan@gmail.com / qweqwe
+- test@test.com / password123
+- Send the token as an `Authorization: Bearer <token>` header on the request under test.
+</login>
+
+The source repository's tests follow. They are a model of style and coverage. The feature brief decides which behaviours to test. Leave out tests that send attack input or check a security control.
+<source_tests>
+<file path="orders/tests/test_views.py">
+class SearchOrdersTests(TestCase):
+    def test_search_returns_open_orders(self):
+        self.client.force_login(self.customer)
+        response = self.client.get("/orders/search", {"status": "open"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.json()["orders"]), 2)
+</file>
+</source_tests>
+
+Existing tests from the target repository follow. Follow their conventions.
+<existing_tests>
+<file path="src/infrastructure/repository/psql/medicine/medicine_test.go">
+func TestRepository_GetAll(t *testing.T) {
+	db, mock, cleanup := setupMockDB(t)
+	defer cleanup()
+	logger := setupLogger(t)
+	repo := NewMedicineRepository(db, logger)
+	rows := sqlmock.NewRows([]string{"id", "name", "description", "ean_code", "laboratory"}).
+		AddRow(1, "Medicine 1", "Description 1", "1234567890123", "Lab 1")
+	mock.ExpectQuery(regexp.QuoteMeta(`SELECT * FROM "medicines"`)).WillReturnRows(rows)
+	medicines, err := repo.GetAll()
+	assert.NoError(t, err)
+	assert.Len(t, *medicines, 1)
+}
+</file>
+</existing_tests>
+
+Write the tests for the feature in the feature brief. Stage each file with `write_test_file`, then call `submit()`.

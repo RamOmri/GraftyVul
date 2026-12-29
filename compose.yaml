@@ -1,0 +1,60 @@
+name: graftyvul
+
+services:
+  vuln-injection:
+    image: graftyvul-browser-local
+    build:
+      context: .
+      target: casepipeline-browser
+    init: true
+    network_mode: bridge
+    working_dir: /hyperdrive
+    # The stage writes as root. chown gives its files to the owner of ./artifacts.
+    # The trap keeps bash alive after Ctrl-C while the stage removes its containers.
+    entrypoint:
+      - bash
+      - -c
+      - "trap : INT TERM; /graftyvul --workflow vuln-injection; status=$$?; chown -R --reference=/artifacts /artifacts; exit $$status"
+    stop_grace_period: 5m
+    environment:
+      TINI_KILL_PROCESS_GROUP: "1"
+      # A name with no value passes the variable through from the shell.
+      OPENROUTER_API_KEY:
+      LLM_BACKEND:
+      FIREWORKS_API_KEY:
+      LLM_COMPAT_BASE_URL:
+      LLM_COMPAT_MODEL:
+      LLM_COMPAT_API_KEY:
+      LLM_COMPAT_MAX_TOKENS:
+      GRAFTYVUL_OPENROUTER_MODELS:
+      WORKFLOW_CONFIG_JSON:
+      GRAFTYVUL_VULN_INJECTION_BUDGET_USD:
+      GRAFTYVUL_VULN_INJECTION_TIMEOUT: ${GRAFTYVUL_VULN_INJECTION_TIMEOUT:-7200}
+      TARGET_REPO: ${TARGET_REPO:?}
+      DEPLOYMENT_ID: local
+      VERSION: local
+      GRAFTYVUL_VERSION: local
+      CODE_CONTEXT_FILE: /code-context.json
+      GRAFTYVUL_ARTIFACT_DIR: /artifacts
+      GRAFTYVUL_ENABLE_TOPOLOGY: "1"
+      GRAFTYVUL_SELF_IMAGE: graftyvul-targetrepo-local:${TARGET_REPO:?}
+      GRAFTYVUL_BROWSER_IMAGE: graftyvul-browser-local
+    volumes:
+      # The stage starts the target program and the exploit as containers on this host.
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./artifacts:/artifacts
+      - type: bind
+        source: ${CODE_CONTEXT_FILE:?}
+        target: /code-context.json
+        read_only: true
+        bind:
+          create_host_path: false
+
+  target-program:
+    image: graftyvul-targetrepo-local:${TARGET_REPO:?}
+    build:
+      context: .
+      dockerfile: Dockerfile.targetrepo
+      target: ${TARGET_REPO:?}
+    # This service only builds the image, so no command starts it.
+    profiles: [build]

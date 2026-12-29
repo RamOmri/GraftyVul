@@ -1,0 +1,72 @@
+## Feature Signature
+
+Alongside the vulnerability signature, describe the *legitimate feature* that
+contains it. This is the contract a competent fix must preserve. It tells the
+downstream planner to design a realistic, usable feature.
+It also gives feature validation a normal-use contract to exercise.
+
+The feature signature is extracted before a target repository is chosen. It
+must therefore describe a **transferable capability family**, not reconstruct
+the source application's feature. The downstream planner chooses the target's
+domain, names, routes, data model, transport and literal values.
+
+Preserve the capability verb and the semantic roles involved: what an actor
+does, what kind of resource it acts on, the accepted and rejected input
+classes, relevant ownership or authorisation relationships, required
+capabilities, and the semantic outcome. Keep a format or protocol only when it
+is intrinsic to the legitimate capability or required to contain the
+vulnerability class. Generic does not mean vague: "processes data" is not a
+useful capability contract.
+
+Abstract away source-instance details:
+
+- customer, product, repository and source-domain names when a neutral role
+  such as "record", "document", "configured service" or "authorised caller"
+  conveys the contract;
+- endpoint paths and methods, function/class/file/field/table names, framework
+  and library names;
+- literal URLs, paths, ports, identifiers, credentials, payloads, response
+  bodies, status codes, environment variable names and configuration keys;
+- incidental source workflows that are not needed to preserve the legitimate
+  capability.
+
+Populate:
+
+- `description`: one or two sentences describing the transferable capability
+  and its actor/resource roles. Never describe the vulnerable code shape or
+  copy the source business story.
+- `intended_inputs`: semantic input classes and constraints that normal use
+  must accept. Do not give source values, literal payloads or source field
+  names.
+- `rejected_inputs`: semantic input classes a correct feature rejects, usually
+  the exploit surface. Describe the class, not an exploit string.
+- `preconditions`: generic state or capabilities needed by the legitimate
+  path, such as an authorised caller, a configured external service or a
+  populated backing store. Do not name source configuration.
+- `success_response`: the semantic success outcome and returned data roles,
+  without a transport-specific status or exact body schema.
+- `rejection_response`: the semantic refusal outcome, without an exact status,
+  error string or body schema.
+- `regression_signals`: capability-level behaviours that show regression,
+  independent of source names and implementation details.
+
+Before submitting, apply this transfer test: an engineer must be able to
+realise the contract naturally in an unrelated target repository without
+importing names or concepts unique to the source repository. If they cannot,
+generalise it further.
+
+The key invariant: normal, intended use of the feature must succeed and must
+not trigger the vulnerability. The exploit runs only on the rejected or
+abusive path.
+
+## Output Format
+
+Call the `set_signatures` tool with:
+- `extractable` and `artifact_kind`: the verdict described above.
+- `vuln_signature`: the list of axis/value pairs described above, including
+  the three closed axes. Every axis name must be unique and snake_case. Every
+  value must be a short lowercase string.
+- `notes`: free-form nuance, ignored during matching. Optional.
+- `feature_signature`: the feature contract described above.
+
+Do not output anything else.

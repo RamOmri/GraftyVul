@@ -1,0 +1,42 @@
+[project]
+name            = "hyperdrive"
+version         = "0.0.1"
+description     = "Target-repository topology realization for GraftyVul benchmark generation"
+authors         = [ { name = "The GraftyVul Authors" } ]
+requires-python = ">=3.13,<3.14"
+
+# agents.lib.target_repositories is the only Python that survives here: the
+# docker-compose realizer, the per-repo setup/test scaffolding, and the per-repo
+# exploit validators. It is driven from Go over targetrepos.Bridge, and the same
+# package is exec'd inside the containers the realizer emits (sidecars and the
+# app entrypoint both run `python -m agents.lib.target_repositories...`), which
+# is why it ships in the GraftyVul image rather than being ported.
+#
+# pydantic and pyyaml are its only third-party imports. The retired agent
+# framework's dependencies (llama-index, anthropic, opentelemetry, grpcio) are
+# deliberately not restored -- those agents now run in Go.
+#
+# pyyaml is not optional despite dump_compose() falling back to json.dumps when
+# it is absent: compose accepts JSON, so a missing pyyaml does not fail, it
+# silently changes the format of every emitted docker-compose.yml away from the
+# corpus convention.
+dependencies = [
+    "pydantic>=2.10.1",
+    "pyyaml>=6.0.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[build-system]
+requires      = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["agents"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"

@@ -1,0 +1,44 @@
+The target repository follows.
+<target_repository>
+Repository: `fastapi-realworld-example-app`.
+Test directory: `tests`.
+File naming glob: `test_*.py`.
+Suite command: `.venv/bin/python -m pytest tests/`.
+</target_repository>
+
+The feature brief follows. It describes the feature to test.
+<feature_brief>
+- add GET /api/lookup?code=<n>
+- respond with the stored note for that code
+</feature_brief>
+
+The feature signature follows. It describes the feature in the source repository. Use it as background only. The feature brief decides what to test.
+<feature_signature>
+Description: Look a note up by code
+
+Intended inputs, which legitimate use must accept:
+- a numeric code
+
+Preconditions:
+_(none)_
+
+Success outcome: 200 with the note
+
+Regression signals:
+_(none)_
+</feature_signature>
+
+The source repository's tests follow. They are a model of style and coverage. The feature brief decides which behaviours to test. Leave out tests that send attack input or check a security control.
+<source_tests>
+<file path="tests/test_notes.py">
+def test_notes_lookup():
+assert response.status_code == 200
+</file>
+</source_tests>
+
+The review feedback on your previous attempt follows. Fix every point before you submit again.
+<review_feedback>
+the previous attempt pinned the exact error string
+</review_feedback>
+
+Write the tests for the feature in the feature brief. Stage each file with `write_test_file`, then call `submit()`.

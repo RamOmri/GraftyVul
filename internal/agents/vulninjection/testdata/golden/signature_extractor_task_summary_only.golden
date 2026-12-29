@@ -1,0 +1,8 @@
+Here is the code_context describing the original vulnerability. Read it and call `set_signatures` with the vulnerability signature (the attack shape) and the feature signature (the legitimate feature contract that contains it).
+
+# Summary
+CWE-22
+
+export_report joins the requested report name onto the export directory without normalising it, so a name with parent directory segments reads files outside the directory.
+
+# has_network_input: true

@@ -1,0 +1,11 @@
+{
+  "vulnerable_file": "src/main/java/a/DiskFileItem.java",
+  "summary": "the repository path is taken from a serialised field and never validated",
+  "candidates": [
+    "src/test/java/a/DefaultFileItemTest.java",
+    "src/test/java/a/DiskFileItemSerializeTest.java",
+    "src/test/java/a/ServletFileUploadTest.java"
+  ]
+}
+
+Call `set_relevant_tests` with the test files from `candidates` that exercise the feature the vulnerability is in.

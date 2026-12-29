@@ -1,0 +1,54 @@
+The feature brief follows. It describes the feature the tests are for.
+<feature_brief>
+- add GET /api/lookup?code=<n>
+- respond with the stored note for that code
+</feature_brief>
+
+The declared test files follow. A test may use only the feature routes and symbols listed here.
+<declared_test_files>
+- `tests/test_lookup.py` references:
+  - `GET /api/lookup?code=<n>`
+</declared_test_files>
+
+The feature signature follows. It describes the feature in the source repository. It is background only. Do not fail a test for leaving out a case that only the feature signature mentions.
+<feature_signature>
+Description: Look a note up by code
+
+Intended inputs, which legitimate use must accept:
+- a numeric code
+
+Preconditions:
+_(none)_
+
+Success outcome: 200 with the note
+
+Regression signals:
+_(none)_
+</feature_signature>
+
+The target repository's test setup follows.
+<target_repository>
+Test directory: `tests`.
+File naming glob: `test_*.py`.
+Suite command: `.venv/bin/python -m pytest tests/`.
+</target_repository>
+
+The source repository's tests follow. The staged files are modelled on them.
+<source_tests>
+<file path="tests/test_notes.py">
+def test_notes_lookup():
+assert response.status_code == 200
+</file>
+</source_tests>
+
+The staged files follow. These are the files to review.
+<staged_files>
+<file path="tests/test_lookup.py">
+def test_lookup_returns_a_result():
+    response = client.get("/api/lookup?code=42")
+    assert response.status_code < 300
+
+</file>
+</staged_files>
+
+Check the staged files against the five pass criteria, then call `submit_review`.

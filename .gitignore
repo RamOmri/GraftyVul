@@ -1,0 +1,5 @@
+/artifacts/
+/bin/
+/coverage.*
+/.local-*
+__pycache__/
