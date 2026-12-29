@@ -57,8 +57,7 @@ type CaseMetadata struct {
 }
 
 // FeatureSignature is the legitimate-feature contract the case's tests hold a
-// fix to. Its fields mirror benchmarkgen.FeatureSignature so either converts to
-// the other.
+// fix to.
 type FeatureSignature struct {
 	Description       string   `json:"description"`
 	IntendedInputs    []string `json:"intended_inputs"`
@@ -70,14 +69,15 @@ type FeatureSignature struct {
 }
 
 // TestAssertions counts the checks the test writer's own content makes in
-// test.sh. It mirrors benchmarkgen.AssertionCounts.
+// test.sh.
 type TestAssertions struct {
 	Positive        int `json:"positive"`
 	NegativeControl int `json:"negative_control"`
 	Rejected        int `json:"rejected"`
 }
 
-// StructuredDescription mirrors benchmarkgen.StructuredDescription.
+// StructuredDescription names the feature, the sink and the mechanism of the
+// vulnerability.
 type StructuredDescription struct {
 	Feature       string `json:"feature"`
 	VulnSink      string `json:"vuln_sink"`

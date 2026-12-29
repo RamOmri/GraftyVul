@@ -12,9 +12,7 @@ requires-python = ">=3.13,<3.14"
 # app entrypoint both run `python -m agents.lib.target_repositories...`), which
 # is why it ships in the GraftyVul image rather than being ported.
 #
-# pydantic and pyyaml are its only third-party imports. The retired agent
-# framework's dependencies (llama-index, anthropic, opentelemetry, grpcio) are
-# deliberately not restored -- those agents now run in Go.
+# pydantic and pyyaml are its only third-party imports.
 #
 # pyyaml is not optional despite dump_compose() falling back to json.dumps when
 # it is absent: compose accepts JSON, so a missing pyyaml does not fail, it

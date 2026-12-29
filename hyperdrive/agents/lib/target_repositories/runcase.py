@@ -132,7 +132,7 @@ def _is_cgroup_apply_failure(stderr: str) -> bool:
     apply the requested cgroup resource limits.
 
     That happens when the daemon's cgroup tree does not expose the pids or
-    memory controller, which is the case inside a Lambda MicroVM whose
+    memory controller, which is the case inside a microVM whose
     ``/sys/fs/cgroup/docker`` cgroup is in threaded mode."""
     text = stderr.lower()
     return "cgroup" in text and (

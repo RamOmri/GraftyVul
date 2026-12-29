@@ -6,7 +6,7 @@ Two execution modes mirror the setup module:
   container with ``mcr.microsoft.com/dotnet/sdk:8.0`` and run ``dotnet test``
   against the upstream ``tests/UnitTests/UnitTests.csproj`` project.
 
-* **cloud** (DEPLOYMENT_MODE=cloud, Fargate workflow container): no docker
+* **cloud** (DEPLOYMENT_MODE=cloud, workflow container): no docker
   daemon. Run ``dotnet test`` directly on the bundled SDK that the workflow
   image picks up from the csharp-lsp-server / aspnet:8.0 layers.
 

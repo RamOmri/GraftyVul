@@ -173,7 +173,7 @@ def reset_postgres_schema(
     the reset succeeded.
 
     The cloud/topology postgres sidecar outlives a single setup call: it is
-    reused across every test_writer iteration inside one Fargate task. Without a
+    reused across every test_writer iteration inside one cloud task. Without a
     reset, iteration 1's seed rows and the app's Flyway/JPA-created tables
     persist into iteration 2, where re-seeding collides and the upstream test
     suite runs against a dirty schema and fails. Resetting to an empty schema

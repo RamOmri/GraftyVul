@@ -21,8 +21,8 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from .config import TargetRepo
 
-HARNESS_VERSION = "2026.12.29.1"
-HARNESS_SOURCES_SHA256 = "499e5ea26c0c521f45b2553e099574f8bb846fa39d258a73e07c51a64cbd914b"
+HARNESS_VERSION = "2026.12.29.2"
+HARNESS_SOURCES_SHA256 = "03de6012b63befe1853198f17a7b7a9cd237f092e28ce67e2a0b5d6ccbd5731d"
 HEADER_PREFIX = "# graftyvul-harness-version: "
 
 REQUIRED_FILES = ("setup.py", "run_setup.py", "helpers.py", "config.py")

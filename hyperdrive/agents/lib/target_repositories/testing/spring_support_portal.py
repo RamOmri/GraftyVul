@@ -184,7 +184,7 @@ def _topology_test_db_env() -> dict[str, str]:
     sidecar.
 
     That profile reads TEST_DB_URL/TEST_DB_USER/TEST_DB_PASSWORD and defaults to
-    localhost:5433/main — the Fargate sidecar convention. In a realized topology
+    localhost:5433/main — the cloud sidecar convention. In a realized topology
     postgres is a separate compose service on its own host and port, so without
     this the test JVM dials localhost, gets no connection, and every Spring
     context fails to start. That surfaces as a "feature regression" and gets

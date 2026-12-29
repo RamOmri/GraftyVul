@@ -50,8 +50,7 @@ EXPECTED_ARTIFACT_TYPE = {
     TargetRepo.HUGINN: "CONTAINER_IMAGE",
 }
 
-# Mirrors corpusAnswerKeyHeading in benchmarks/utils/corpus_context.go: these
-# sections guide the injection agent and are stripped before a case publishes
+# These sections guide the injection agent and are stripped before a case publishes
 # the description, so they are not part of what a graded agent reads.
 _ANSWER_KEY_HEADING = re.compile(
     r"(?i)^(#{1,6})[ \t]+(?:realistic[ \t]+vuln[ \t]+seams|vuln-injection[ \t]+seam[ \t]+guide)"

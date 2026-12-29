@@ -77,7 +77,7 @@ def is_cloud_deployment() -> bool:
 def _apply_topology_db_overrides() -> None:
     """Point every cloud DB operation (bootstrap psql + the app connection
     strings) at the realizer's postgres sidecar. No-op when the topology env is
-    unset, so the standard Fargate path is unchanged."""
+    unset, so the standard cloud path is unchanged."""
     if not topology_db_host():
         return
     globals().update(
@@ -242,7 +242,7 @@ async def wait_for_health(api_host: str) -> bool:
 
 
 async def _wait_for_cloud_postgres() -> None:
-    """Poll the Fargate postgres sidecar until it accepts connections on
+    """Poll the cloud postgres sidecar until it accepts connections on
     the bootstrap (main) database."""
     env = os.environ.copy()
     env["PGPASSWORD"] = CLOUD_DB_PASSWORD
@@ -456,7 +456,7 @@ async def _kill_existing_dotnet(port: int, dll_name: str | None = None) -> None:
     exploit_writer); each cycle rebuilds the DLL so the running process
     must be torn down or it keeps serving stale code.
 
-    `lsof -ti:PORT` is unreliable in Fargate's awsvpc networking — it
+    `lsof -ti:PORT` is unreliable in the cloud container's networking — it
     sometimes doesn't see the listener even when `ss` does, because of
     how the network namespace is exposed. Belt-and-braces: try three
     independent kill paths so a single tool missing the process doesn't
@@ -699,7 +699,7 @@ async def eshop_onweb_setup(repo_path: Path) -> tuple[bool, str]:
     """Boot the eshop-onweb stack and seed it. Two modes:
 
     * **local** (DEPLOYMENT_MODE unset): docker-compose stack on the host.
-    * **cloud** (DEPLOYMENT_MODE=cloud, Fargate): publish + run dotnet
+    * **cloud** (DEPLOYMENT_MODE=cloud): publish + run dotnet
       against the shared postgres sidecar at localhost:5433, creating the
       two databases on demand and seeding via direct psql.
     """

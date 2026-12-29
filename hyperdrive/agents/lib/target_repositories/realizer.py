@@ -429,7 +429,7 @@ class RealizedTopology:
     def rebuild(self) -> None:
         """Rebuild the app image from the (now-edited) build context and restart it.
 
-        Used by the autofix grader after a fix is applied so the post-fix exploit
+        Used by a grader after a fix is applied so the post-fix exploit
         runs against the corrected app; the mock sidecars and postgres are reused.
         Raises if the rebuilt project fails to come healthy."""
         up = _compose(

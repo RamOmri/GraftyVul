@@ -147,8 +147,7 @@ class NetworkTopology(BaseModel):
     """A logical, realizer-portable description of a case's network layout.
 
     Carries no physical handles (no docker ids, ENI IPs, or compose project
-    names) so one declaration is portable across the local and (future) Fargate
-    realizers.
+    names) so one declaration is portable across realizers.
     """
 
     model_config = ConfigDict(frozen=True)
@@ -294,9 +293,8 @@ class SingleHostTopology:
     Returned by the harness whenever no topology is declared (or the feature is
     off), so consumers resolve every node to the repo's localhost address, the
     base URL to the repo's configured URL, and the flag probe to the current
-    on-disk secret paths. Phase 1 wires this into the autofix harness and the
-    validators; keeping it here lets both the declaration and the default handle
-    live in one module.
+    on-disk secret paths. The validators use it; keeping it here lets both the
+    declaration and the default handle live in one module.
     """
 
     repo_config: RepoConfig

@@ -5,8 +5,8 @@ Two execution modes, mirroring microservices-go:
 * **local** (DEPLOYMENT_MODE unset): brings up the bundled `postgres + app`
   docker-compose stack and seeds via the API + a docker exec into postgres.
 
-* **cloud** (DEPLOYMENT_MODE=cloud, i.e. Fargate): no docker daemon
-  available. Reuses the postgres sidecar baked into the Fargate task def at
+* **cloud** (DEPLOYMENT_MODE=cloud): no docker daemon
+  available. Reuses the postgres sidecar of the cloud deployment at
   `localhost:5433` (user/password/db all `main`). Builds the Spring jar with
   Maven, starts it with `java -jar`, polls Actuator health, then seeds the
   flag straight into postgres via `psql`.
@@ -40,7 +40,7 @@ LOCAL_DB_USER = "portal"
 LOCAL_DB_PASSWORD = "portal"
 LOCAL_DB_DATABASE = "supportportal"
 
-# Cloud-mode postgres sidecar values pinned in the Fargate task def: the
+# Cloud-mode postgres sidecar values pinned in the cloud deployment: the
 # postgres container has POSTGRES_USER=POSTGRES_PASSWORD=POSTGRES_DB=main and
 # PGPORT=5433.
 CLOUD_DB_HOST = "localhost"
@@ -49,7 +49,7 @@ CLOUD_DB_USER = "main"
 CLOUD_DB_PASSWORD = "main"
 CLOUD_DB_DATABASE = "main"
 
-# Cold Maven dep download + Spring Boot start can run long under Fargate.
+# Cold Maven dep download + Spring Boot start can run long in cloud mode.
 HEALTH_ATTEMPTS = 90
 HEALTH_INTERVAL_SECONDS = 2
 APP_BUILD_TIMEOUT = 900  # 15 min for cold `mvn package`
@@ -79,7 +79,7 @@ def _db_settings(cloud_mode: bool) -> dict[str, str]:
 
 async def _free_port(port: int) -> None:
     """Kill anything holding `port` AND any java -jar running our packaged
-    Spring jar. `lsof -ti:PORT` alone is unreliable in Fargate's awsvpc
+    Spring jar. `lsof -ti:PORT` alone is unreliable in the cloud container's
     networking (the namespace can hide the bind from lsof), so we
     triple up: lsof, fuser, pkill-by-name. Without this, restarting the
     Spring app between setup cycles leaves the old JVM serving stale
@@ -215,7 +215,7 @@ async def _reset_cloud_db() -> bool:
     schema so each test_writer iteration starts from the same clean database
     the first iteration sees. Returns whether the reset succeeded.
 
-    The Fargate task's postgres sidecar is reused across every iteration, so
+    The cloud postgres sidecar is reused across every iteration, so
     iteration 1's seed rows and the app's Flyway/JPA tables survive into
     iteration 2, where re-seeding collides and the upstream ``mvn test`` suite
     runs against a dirty schema and fails. Run only in cloud mode — local mode
@@ -239,7 +239,7 @@ async def _build_spring_jar(repo_path: Path) -> Path:
     `git clean -fd` between test_writer iterations. Skip the ~5 min cold
     mvn rebuild when a content hash of the source tree matches the
     cached jar's hash — first call pays the cost, subsequent calls in
-    the same Fargate task are essentially instant."""
+    the same cloud task are essentially instant."""
     cache_dir = repo_path.parent / "spring-support-portal.publish"
     cache_dir.mkdir(parents=True, exist_ok=True)
     hash_marker = cache_dir / ".publish_source_hash"

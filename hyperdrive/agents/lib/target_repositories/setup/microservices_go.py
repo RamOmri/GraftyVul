@@ -30,7 +30,7 @@ def is_cloud_deployment() -> bool:
 
 
 def get_db_port() -> str:
-    """5433 for cloud (ECS sidecar), 5432 for local (Docker Compose)."""
+    """5433 for cloud (sidecar), 5432 for local (Docker Compose)."""
     return "5433" if is_cloud_deployment() else "5432"
 
 
