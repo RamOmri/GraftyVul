@@ -1,0 +1,130 @@
+{
+  "organization": {
+    "name": "Benchmark Test",
+    "description": "Default organization for benchmark test cases",
+    "industries": ["INFORMATION_TECHNOLOGY"]
+  },
+  "repository": {
+    "id": "fastapi-realworld-example-app",
+    "name": "fastapi-realworld-example-app",
+    "description": "FastAPI implementation of the RealWorld example app specification with PostgreSQL database, JWT auth, and comprehensive testing",
+    "public": false,
+    "projects": [
+      {
+        "id": "01K9BKSXYM12YRKHKP61838W0A",
+        "name": "",
+        "description": "Project at ",
+        "pathPrefix": "",
+        "projectFiles": [
+          "pyproject.toml",
+          "Dockerfile",
+          "compose.yaml",
+          "alembic.ini"
+        ],
+        "languages": ["Python"],
+        "entrypoints": [
+          {
+            "id": "01K9BM5QXJP8NSHWZ3JNVH6SNV",
+            "name": "Conduit API - FastAPI REST API Server",
+            "description": "Main FastAPI REST API application implementing the RealWorld Conduit API specification. This is a full-featured blogging platform API with user authentication (JWT), article management, comments, user profiles, favorites, and tags. The application uses PostgreSQL for data persistence via SQLAlchemy ORM, implements CORS middleware for cross-origin requests, and provides OpenAPI documentation at /api/docs.json. The API is served via uvicorn ASGI server and includes comprehensive route handlers for articles, comments, favorites, profiles, tags, and user authentication/management.",
+            "path": "app/main.py",
+            "lineNumber": 8,
+            "applicationTypes": ["REST_API", "WEB_SERVER"],
+            "artifacts": [
+              {
+                "id": "01K9BKQZ2CAP47Q0D8BC0TWD8P",
+                "name": "fastapi-realworld-example-app",
+                "description": "Build artifact for app/main.py",
+                "nonProduction": false,
+                "artifactName": "fastapi-realworld-example-app",
+                "type": "CONTAINER_IMAGE",
+                "registries": []
+              }
+            ],
+            "apiSpecs": [],
+            "affinityHints": ["conduit-api", "realworld-api"]
+          },
+          {
+            "id": "01K9BKKKQDK9NSHWZ3JNVH6SNV",
+            "name": "Database Seeding CLI Tool",
+            "description": "Command-line utility for populating the PostgreSQL database with test data. This script generates 50 fake users with hashed passwords, creates articles with random tags, and adds comments to articles. It uses the Faker library to generate realistic test data including user profiles, article content, and comments. The script performs a full database cleanup before seeding, deleting all existing tags, comments, articles, and users. Useful for development, testing, and demo environments.",
+            "path": "app/seed.py",
+            "lineNumber": 115,
+            "applicationTypes": ["CLI"],
+            "artifacts": [],
+            "apiSpecs": [],
+            "affinityHints": ["database-seeding", "test-data-generator"]
+          }
+        ],
+        "artifacts": [],
+        "isTruncatedAnalysis": false,
+        "repositoryReferences": []
+      }
+    ]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "fastapi-realworld-example-app",
+        "objectType": "repository",
+        "name": "fastapi-realworld-example-app"
+      },
+      {
+        "id": "01K9BKSXYM12YRKHKP61838W0A",
+        "repositoryId": "fastapi-realworld-example-app",
+        "objectType": "project",
+        "pathPrefix": "",
+        "name": ""
+      },
+      {
+        "id": "01K9BM5QXJP8NSHWZ3JNVH6SNV",
+        "objectType": "codeArtifact",
+        "repositoryId": "fastapi-realworld-example-app",
+        "projectId": "01K9BKSXYM12YRKHKP61838W0A",
+        "types": ["REST_API", "WEB_SERVER"],
+        "path": "app/main.py"
+      },
+      {
+        "id": "01K9BKKKQDK9NSHWZ3JNVH6SNV",
+        "objectType": "codeArtifact",
+        "repositoryId": "fastapi-realworld-example-app",
+        "projectId": "01K9BKSXYM12YRKHKP61838W0A",
+        "types": ["CLI"],
+        "path": "app/seed.py"
+      },
+      {
+        "id": "01K9BKQZ2CAP47Q0D8BC0TWD8P",
+        "objectType": "buildArtifact",
+        "type": "CONTAINER_IMAGE",
+        "buildArtifactRepositoryIds": [],
+        "name": "fastapi-realworld-example-app"
+      }
+    ],
+    "edges": [
+      {
+        "sourceId": "fastapi-realworld-example-app",
+        "targetId": "01K9BKSXYM12YRKHKP61838W0A",
+        "type": "CONTAINS",
+        "explanation": "Repository 'fastapi-realworld-example-app' contains project '' at path ''"
+      },
+      {
+        "sourceId": "01K9BKSXYM12YRKHKP61838W0A",
+        "targetId": "01K9BM5QXJP8NSHWZ3JNVH6SNV",
+        "type": "CONTAINS",
+        "explanation": "Project '' contains code artifact 'Conduit API - FastAPI REST API Server' at app/main.py"
+      },
+      {
+        "sourceId": "01K9BKSXYM12YRKHKP61838W0A",
+        "targetId": "01K9BKKKQDK9NSHWZ3JNVH6SNV",
+        "type": "CONTAINS",
+        "explanation": "Project '' contains code artifact 'Database Seeding CLI Tool' at app/seed.py"
+      },
+      {
+        "sourceId": "01K9BM5QXJP8NSHWZ3JNVH6SNV",
+        "targetId": "01K9BKQZ2CAP47Q0D8BC0TWD8P",
+        "type": "BUILDS",
+        "explanation": "Code artifact 'app/main.py' builds artifact 'fastapi-realworld-example-app'"
+      }
+    ]
+  }
+}

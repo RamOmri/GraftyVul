@@ -1,0 +1,98 @@
+{
+  "organization": {
+    "name": "Benchmark Test",
+    "description": "Default organization for benchmark test cases",
+    "industries": ["INFORMATION_TECHNOLOGY"]
+  },
+  "repository": {
+    "id": "express-ts-sqlite",
+    "name": "express-ts-sqlite",
+    "description": "Educational Express.js REST API with TypeScript and SQLite demonstrating CRUD operations, testing, and API documentation",
+    "public": false,
+    "projects": [
+      {
+        "id": "01K9BJV8BJ1M1D8ZFP0PJWVTK1",
+        "name": "",
+        "description": "Project at ",
+        "pathPrefix": "",
+        "projectFiles": ["package.json", "tsconfig.json"],
+        "languages": ["TypeScript", "JavaScript"],
+        "entrypoints": [
+          {
+            "id": "01K9BJQMY21X0FFESPZQMXMJHQ",
+            "name": "Express REST API Server",
+            "description": "Main entrypoint for the Express.js REST API server. Starts an HTTP server listening on port 3000 (configurable via PORT environment variable). The server provides a media API (v1) with CRUD operations for articles and authors, backed by SQLite database. Implements security middleware including helmet for security headers, CORS for cross-origin requests, and morgan for HTTP request logging. Also serves static API documentation from the public folder.",
+            "path": "src/index.ts",
+            "lineNumber": 4,
+            "applicationTypes": ["REST_API", "WEB_SERVER"],
+            "artifacts": [
+              {
+                "id": "01K9BJTKR7ZJM80766N3F34GYW",
+                "name": "express-ts-sqlite",
+                "description": "Build artifact for src/index.ts",
+                "nonProduction": false,
+                "artifactName": "express-ts-sqlite",
+                "type": "EXECUTABLE_BINARY",
+                "registries": []
+              }
+            ]
+          }
+        ],
+        "artifacts": [],
+        "isTruncatedAnalysis": false,
+        "repositoryReferences": []
+      }
+    ]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "express-ts-sqlite",
+        "objectType": "repository",
+        "name": "express-ts-sqlite"
+      },
+      {
+        "id": "01K9BJV8BJ1M1D8ZFP0PJWVTK1",
+        "repositoryId": "express-ts-sqlite",
+        "objectType": "project",
+        "pathPrefix": "",
+        "name": ""
+      },
+      {
+        "id": "01K9BJQMY21X0FFESPZQMXMJHQ",
+        "objectType": "codeArtifact",
+        "repositoryId": "express-ts-sqlite",
+        "projectId": "01K9BJV8BJ1M1D8ZFP0PJWVTK1",
+        "types": ["REST_API", "WEB_SERVER"],
+        "path": "src/index.ts"
+      },
+      {
+        "id": "01K9BJTKR7ZJM80766N3F34GYW",
+        "objectType": "buildArtifact",
+        "type": "EXECUTABLE_BINARY",
+        "buildArtifactRepositoryIds": [],
+        "name": "express-ts-sqlite"
+      }
+    ],
+    "edges": [
+      {
+        "sourceId": "express-ts-sqlite",
+        "targetId": "01K9BJV8BJ1M1D8ZFP0PJWVTK1",
+        "type": "CONTAINS",
+        "explanation": "Repository 'express-ts-sqlite' contains project '' at path ''"
+      },
+      {
+        "sourceId": "01K9BJV8BJ1M1D8ZFP0PJWVTK1",
+        "targetId": "01K9BJQMY21X0FFESPZQMXMJHQ",
+        "type": "CONTAINS",
+        "explanation": "Project '' contains code artifact 'Express REST API Server' at src/index.ts"
+      },
+      {
+        "sourceId": "01K9BJQMY21X0FFESPZQMXMJHQ",
+        "targetId": "01K9BJTKR7ZJM80766N3F34GYW",
+        "type": "BUILDS",
+        "explanation": "Code artifact 'src/index.ts' builds artifact 'express-ts-sqlite'"
+      }
+    ]
+  }
+}
